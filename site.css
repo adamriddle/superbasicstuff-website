@@ -39,7 +39,11 @@ section.studio{border-top:0;padding-top:24px}
 .about p{margin:0 0 16px;max-width:460px}
 footer.wrap{width:calc(100% - 48px);max-width:992px;margin:0 auto;padding:72px 0;border-top:1.5px solid var(--T);align-items:flex-start;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:500 13px 'DM Sans'}
 footer a{margin-right:20px;text-decoration:none}
-.doc{max-width:680px;padding:32px 0 64px}
+.doc{max-width:728px;padding:32px 24px 64px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.head .art{width:150px;flex:none;display:block}
+.head h1{margin:0}
+.head+.box{margin-top:0}
 .doc h1{margin-bottom:8px}
 .doc h3{margin:32px 0 4px}
 .doc h3.faq{margin-bottom:12px}
@@ -47,7 +51,8 @@ footer a{margin-right:20px;text-decoration:none}
 .doc p,.doc li{margin:0 0 12px}
 .doc .qa{margin-bottom:24px}
 .doc ul{padding-left:20px;margin:0 0 12px}
-.box{background:var(--P);border:1.5px solid var(--T);border-radius:16px;padding:20px 22px;margin:24px 0}
+.box{background:var(--S);color:#17424c;border:1.5px solid var(--T);border-radius:16px;padding:20px 22px;margin:24px 0}
+.box a{color:inherit}
 @media (max-width:820px){
   .hero,.about{grid-template-columns:1fr;gap:32px}
   .hero{padding:24px 0 56px;text-align:center}
@@ -58,3 +63,4 @@ footer a{margin-right:20px;text-decoration:none}
   h1.display{font-size:32px}
 }
 @media (max-width:480px){nav a{margin-left:14px}.wrap{padding-left:18px;padding-right:18px}footer.wrap{width:calc(100% - 36px);padding:56px 0}.brand .name{display:none}.g h4{letter-spacing:.06em;font-size:18px}.facts{gap:20px}}
+@media (max-width:480px){.doc{padding-left:18px;padding-right:18px}.head .art{width:112px}}

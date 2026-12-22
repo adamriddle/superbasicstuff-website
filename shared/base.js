@@ -29,6 +29,6 @@
       t.addEventListener('click', () => { const was = t.classList.contains('on'); tiles.forEach(x => x.classList.remove('on')); if (!was) t.classList.add('on'); });
     }
   });
-  const foot = `<nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav><span>&copy; 2026 Super Basic Stuff. Small games, one pocket.</span>`;
+  const foot = `<nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav><span>&copy; ${new Date().getFullYear()} Super Basic Stuff. Small games, one pocket.</span>`;
   document.querySelectorAll('[data-foot]').forEach(el => el.innerHTML = foot);
 }
