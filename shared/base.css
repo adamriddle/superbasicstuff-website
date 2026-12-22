@@ -1,4 +1,4 @@
-@import url(fonts/fonts.css);
+@import url(fonts/fonts.css?v=4f58958a);
 /* One type scale for every option: 13 / 16 / 20 / 40-56. One spacing scale: 8 16 24 32 48 64 96. */
 :root{--T:#357684;--M:#f2b63c;--S:#a3cbd3;--B:#eeebe3;--P:#f7f4ec;--max:1120px;--gut:max(24px,5vw);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
