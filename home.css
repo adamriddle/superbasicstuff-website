@@ -2,9 +2,12 @@ html,body{height:100%;margin:0;background:#dededc}
 main{position:fixed;inset:0;overflow:hidden}
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* The picture is centered and sized so both books always fit, on wide screens and on phones. */
-.photo{--w:min(152vh,122vw);position:absolute;top:50%;left:50%;width:var(--w);aspect-ratio:8/5;translate:-50% -50%}
-@supports (height:1svh){.photo{--w:min(152svh,122vw)}}
+/* --foot is the strip kept clear for the footer. */
+:root{--foot:calc(48px + env(safe-area-inset-bottom,0px))}
+
+/* The picture is centered above the footer and sized so both books always fit, on wide screens and on phones. */
+.photo{--h:calc(100vh - var(--foot));--w:min(1.52*var(--h),122vw);position:absolute;top:calc(var(--h)/2);left:50%;width:var(--w);aspect-ratio:8/5;translate:-50% -50%}
+@supports (height:1svh){.photo{--h:calc(100svh - var(--foot))}}
 
 /* backdrop.jpg carries the picture's own pale background on past its edges, at 3.6 times its size.
    The picture's edges fade into it, so there is no visible seam. */
@@ -14,3 +17,9 @@ h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:ins
   -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 2.5%,#000 97.5%,transparent);
   mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 2.5%,#000 97.5%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
+
+footer{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:center;height:48px;padding-bottom:env(safe-area-inset-bottom,0px);
+  color:#222;font:clamp(11px,3.4vw,14px)/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;white-space:pre}
+footer a{color:inherit;text-decoration:none;padding:16px 0}
+footer a:hover{text-decoration:underline}
+footer a:focus-visible{outline:2px solid #222}
