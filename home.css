@@ -1,25 +1,36 @@
-html,body{height:100%;margin:0;background:#000}
-main{position:fixed;inset:0;overflow:hidden;background:#000}
+@property --light{syntax:"<percentage>";inherits:false;initial-value:130%}
+
+html,body{height:100%;margin:0;background:#dededc}
+main{position:fixed;inset:0;overflow:hidden}
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* The photo is 8:5 and its top and sides are pure black, so it blends into the page at any width.
-   It fills the height, and the arms come up from the bottom edge. */
-.photo{--w:min(160vh,138vw);position:absolute;bottom:0;left:50%;width:var(--w);aspect-ratio:8/5;transform:translateX(-47.2%)}
-@supports (height:1svh){.photo{--w:min(160svh,138vw)}}
-.photo img{display:block;width:100%;height:100%;color:#fff}
+/* The picture is centered and sized so both books always fit, on wide screens and on phones. */
+.photo{--w:min(152vh,122vw);position:absolute;top:50%;left:50%;width:var(--w);aspect-ratio:8/5;translate:-50% -50%}
+@supports (height:1svh){.photo{--w:min(152svh,122vw)}}
 
-/* Tall screens: fit the magazine to the width, center it, and fade the arms into the black. */
-@media (max-aspect-ratio:138/160){
-  .photo{bottom:auto;top:50%;transform:translate(-47.2%,-50%);-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-}
+/* backdrop.jpg carries the picture's own pale background on past its edges, at 3.6 times its size.
+   The picture's edges fade into it, so there is no visible seam. */
+.photo img{position:absolute;display:block}
+.photo .backdrop{inset:-130%;width:360%;height:360%;max-width:none}
+.photo .books{inset:0;width:100%;height:100%;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 2.5%,#000 97.5%,transparent);
+  mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 2.5%,#000 97.5%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
 
-/* Opening: all black, then light sweeps across the magazine from left to right. */
-.js .photo img{opacity:0}
-.js .photo img.lit{opacity:1;-webkit-mask:linear-gradient(100deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;animation:light 3s .4s ease-in-out both}
-@keyframes light{
-  from{-webkit-mask-position:100% 0;mask-position:100% 0;transform:scale(1.05);filter:brightness(.35)}
-  to{-webkit-mask-position:0 0;mask-position:0 0;transform:none;filter:none}
-}
+/* Opening: all black, then light spreads from the top right until the whole scene is lit. */
+.js,.js body{background:#000}
+.js main{visibility:hidden}
+.js.lit main{visibility:visible;
+  -webkit-mask-image:linear-gradient(245deg,#000 calc(var(--light) - 30%),transparent var(--light));
+  mask-image:linear-gradient(245deg,#000 calc(var(--light) - 30%),transparent var(--light));
+  animation:light 2.8s .5s ease-in-out both}
+.js.lit .photo{animation:settle 3.4s .5s cubic-bezier(.2,.6,.2,1) both}
+.js.lit,.js.lit body{animation:page .3s 3.3s both}
+@keyframes light{from{--light:0%;opacity:.2}70%{opacity:1}to{--light:130%;opacity:1}}
+@keyframes settle{from{scale:1.06}to{scale:1}}
+@keyframes page{from{background:#000}to{background:#dededc}}
 @media (prefers-reduced-motion:reduce){
-  .js .photo img.lit{-webkit-mask:none;mask:none;animation:none}
+  .js.lit,.js.lit body{animation:none;background:#dededc}
+  .js.lit main{-webkit-mask-image:none;mask-image:none;animation:none}
+  .js.lit .photo{animation:none}
 }

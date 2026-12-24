@@ -2,19 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="485f5fc9">
+<meta name="build" content="af249f6f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Super Basic Stuff</title>
 <meta name="description" content="Super Basic Stuff.">
-<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Super Basic Stuff">
 <meta property="og:url" content="https://www.superbasicstuff.com/">
-<meta property="og:image" content="https://www.superbasicstuff.com/images/MapleBarHomepage.jpg">
+<meta property="og:image" content="https://www.superbasicstuff.com/images/MapleBarHomepage2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.superbasicstuff.com/">
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
-<link rel="stylesheet" href="home.css?v=9cc8f4bb">
+<link rel="stylesheet" href="home.css?v=90c3da6a">
 <script>document.documentElement.classList.add('js');</script>
 <script src="shared/fresh.js?v=6146d0c6" defer></script>
 </head>
@@ -22,16 +21,14 @@
 <main>
   <h1>Super Basic Stuff</h1>
   <div class="photo">
-    <img src="images/MapleBarHomepage.jpg" width="2400" height="1500" fetchpriority="high" alt="">
+    <img class="backdrop" src="images/backdrop.jpg" width="1440" height="900" alt="">
+    <img class="books" src="images/MapleBarHomepage2.jpg" width="2400" height="1500" fetchpriority="high" alt="Two books on a pale background. The white one has a glazed maple bar on its cover. The yellow one says Super Basic Stuff in Old English letters.">
   </div>
 </main>
 <script>
-// Stay black until the photo is ready, then bring the light up.
-{
-  const img = document.querySelector('.photo img');
-  const show = () => img.classList.add('lit');
-  img.decode().then(show, show);
-}
+// Stay black until both pictures are ready, then bring the light up.
+Promise.allSettled([...document.querySelectorAll('.photo img')].map(img => img.decode()))
+  .then(() => document.documentElement.classList.add('lit'));
 </script>
 </body>
 </html>
