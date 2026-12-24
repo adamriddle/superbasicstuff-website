@@ -1,5 +1,3 @@
-@property --light{syntax:"<percentage>";inherits:false;initial-value:130%}
-
 html,body{height:100%;margin:0;background:#dededc}
 main{position:fixed;inset:0;overflow:hidden}
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -16,21 +14,3 @@ h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:ins
   -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 2.5%,#000 97.5%,transparent);
   mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 2.5%,#000 97.5%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
-
-/* Opening: all black, then light spreads from the top right until the whole scene is lit. */
-.js,.js body{background:#000}
-.js main{visibility:hidden}
-.js.lit main{visibility:visible;
-  -webkit-mask-image:linear-gradient(245deg,#000 calc(var(--light) - 30%),transparent var(--light));
-  mask-image:linear-gradient(245deg,#000 calc(var(--light) - 30%),transparent var(--light));
-  animation:light 2.8s .5s ease-in-out both}
-.js.lit .photo{animation:settle 3.4s .5s cubic-bezier(.2,.6,.2,1) both}
-.js.lit,.js.lit body{animation:page .3s 3.3s both}
-@keyframes light{from{--light:0%;opacity:.2}70%{opacity:1}to{--light:130%;opacity:1}}
-@keyframes settle{from{scale:1.06}to{scale:1}}
-@keyframes page{from{background:#000}to{background:#dededc}}
-@media (prefers-reduced-motion:reduce){
-  .js.lit,.js.lit body{animation:none;background:#dededc}
-  .js.lit main{-webkit-mask-image:none;mask-image:none;animation:none}
-  .js.lit .photo{animation:none}
-}
