@@ -12,7 +12,7 @@ for css in (root / "site.css", root / "shared/base.css"):
 for page in root.glob("*.html"):
     s = page.read_text()
     s = re.sub(r'<meta name="build"[^>]*>\n', "", s)
-    s = re.sub(r'((?:src|href)=")([\w./-]+\.(?:js|css|jpg|png))(?:\?v=\w+)?"', lambda m: f'{m[1]}{link(root, m[2])}"', s)
+    s = re.sub(r'((?:src|href)=")([\w./-]+\.(?:js|css|jpg|png|svg))(?:\?v=\w+)?"', lambda m: f'{m[1]}{link(root, m[2])}"', s)
     s = s.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n<meta name="build" content="{sha(s.encode())}">\n', 1)
     page.write_text(s)
     print(page.name, re.search(r'name="build" content="(\w+)"', s)[1])
